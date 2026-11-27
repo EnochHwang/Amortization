@@ -424,27 +424,34 @@ $('editor').addEventListener('click', event => { if (event.target === $('editor'
 $('editor').addEventListener('close', () => { currentMonth = null; });
 
 for (const id of ids) {
-  $(id).addEventListener('input', () => {
-    // Loan parameters define a new baseline; clear old month-specific adjustments.
-    if (id !== 'start' && id !== 'escrow') adjustments.clear();
+  const el = $(id);
+  const isCurrency = ['price', 'down', 'escrow'].includes(id);
+  let previousValue;
+
+  el.addEventListener('focus', () => {
+    previousValue = id === 'start' ? el.value : number(el.value);
+
+    if (isCurrency) {
+      if (id === 'down' && el.value.includes('%')) return;
+      el.value = el.value.replace(/[$,]/g, '');
+      el.select();
+    }
+  });
+
+  el.addEventListener('blur', () => {
+    if (isCurrency) formatCurrencyField(el);
+
+    const currentValue = id === 'start' ? el.value : number(el.value);
+
+    if (Object.is(currentValue, previousValue)) return;
+
+    if (id !== 'start') adjustments.clear();
+
     update();
     saveData();
   });
 }
 
-for (const id of ['price', 'down', 'escrow']) {
-  $(id).addEventListener('blur', () => {
-    formatCurrencyField($(id));
-    update();
-    saveData();
-  });
-  $(id).addEventListener('focus', () => {
-    const el = $(id);
-    if (el.id === 'down' && el.value.includes('%')) return;
-    el.value = el.value.replace(/[$,]/g, '');
-    el.select();
-  });
-}
 /*
 // Reset button
 $('reset').addEventListener('click', () => {
