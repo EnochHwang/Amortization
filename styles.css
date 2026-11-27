@@ -736,6 +736,9 @@ footer {
   }
   .summary .metric strong {
     font-weight: 700;
+    margin-left: auto;
+    text-align: right;
+    padding-right: 8px;
   }
 
   .adjusted-summary .metric strong {
@@ -803,6 +806,9 @@ footer {
   }
   .savings .saving-metric strong {
     font-weight: 700;
+    margin-left: auto;
+    text-align: right;
+    padding-right: 8px;
   }
   .savings .saving-metric span::after {
     content: ":";
