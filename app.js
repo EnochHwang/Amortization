@@ -379,36 +379,7 @@ $('deleteAdjustment').addEventListener('click', () => {
 });
 $('editor').addEventListener('click', event => { if (event.target === $('editor')) closeEditor(); });
 $('editor').addEventListener('close', () => { currentMonth = null; });
-/*
-for (const id of ids) {
-  const el = $(id);
-  const isCurrency = ['price', 'down', 'escrow'].includes(id);
-  let previousValue;
 
-  el.addEventListener('focus', () => {
-    previousValue = id === 'startDate' ? el.value : number(el.value);
-
-    if (isCurrency) {
-      if (id === 'down' && el.value.includes('%')) return;
-      el.value = el.value.replace(/[$,]/g, '');
-      el.select();
-    }
-  });
-
-  el.addEventListener('blur', () => {
-    if (isCurrency) formatCurrencyField(el);
-
-    const currentValue = id === 'startDate' ? el.value : number(el.value);
-
-    if (Object.is(currentValue, previousValue)) return;
-
-    if (id !== 'startDate') adjustments.clear();
-
-    update();
-    saveData();
-  });
-}
-*/
 // Recalculate whenever a loan input changes.
 for (const id of ids) {
   $(id).addEventListener('input', () => {
