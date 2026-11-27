@@ -6,11 +6,10 @@ const money = (n, decimals = 2) => new Intl.NumberFormat('en-US', {
 }).format(n);
 const integer = n => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(n);
 const number = value => Number(String(value).replace(/[$,%\s,]/g, ''));
-const ids = ['price', 'down', 'rate', 'years', 'escrow', 'start'];
+const ids = ['price', 'down', 'rate', 'years', 'escrow', 'startDate'];
 const adjustments = new Map();
 let currentMonth = null;
 let currentSchedule = null;
-let newPaymentEdited = false;
 
 // Local persistence — IndexedDB
 const DB_NAME = 'Amortization';
@@ -228,12 +227,12 @@ function update() {
   $('escrowSaved').textContent = money(baseline.totalEscrow - result.totalEscrow, 0);
   $('originalInterest').textContent = money(baseline.totalInterest, 0);
   $('originalPayments').textContent = money(baseline.totalPaid, 0);
-  $('originalPayoff').textContent = payoffLabel(baseline.rows.length, $('start').value);
+  $('originalPayoff').textContent = payoffLabel(baseline.rows.length, $('startDate').value);
   $('pi').textContent = money(baseline.payment);
   $('total').textContent = money(baseline.payment + escrow);
   $('interest').textContent = money(result.totalInterest, 0);
   $('payments').textContent = money(result.totalPaid, 0);
-  $('payoff').textContent = payoffLabel(result.rows.length, $('start').value);
+  $('payoff').textContent = payoffLabel(result.rows.length, $('startDate').value);
   $('interestSaved').textContent = money(baseline.totalInterest - result.totalInterest, 0);
   $('paymentSaved').textContent = money(baseline.totalPaid - result.totalPaid, 0);
   $('timeSaved').textContent = durationLabel(baseline.rows.length - result.rows.length);
@@ -329,25 +328,14 @@ function openEditor(month) {
 
   $('editorTitle').textContent = `What If · Month ${month}`;
   $('editorDescription').textContent = `Changes apply after the regular payment for month ${month}. A new monthly payment starts in month ${month + 1}.`;
-  $('extraPayment').value = change.extra > 0 ? change.extra : '';
-  $('newPayment').value = change.newPayment != null ? Math.round(change.newPayment) : '';
+  $('extraPayment').value = change.extra ?? '';
+  $('newPayment').value = change.newPayment ?? '';
   $('newPaymentLabel').textContent = `New monthly payment${escrow > 0 ? ' (including escrow)' : ''}`;
   $('minimumPayment').textContent = `Minimum allowed: ${money(minimumPayment)}${escrow > 0 ? ' (including escrow)' : ''}`;  
   $('editorError').hidden = true;
   $('deleteAdjustment').hidden = !adjustments.has(month);
-  newPaymentEdited = false;
   $('editor').showModal();
-
-  if (change.newPayment != null) {
-    $('newPayment').focus();
-  } else {
-    $('extraPayment').focus();
-  }
 }
-
-$('newPayment').addEventListener('input', () => {
-  newPaymentEdited = true;
-});
 
 function closeEditor() {
   $('editor').close();
@@ -360,41 +348,10 @@ $('adjustmentForm').addEventListener('submit', event => {
   const extraText = $('extraPayment').value.trim();
   const paymentText = $('newPayment').value.trim();
   const extra = extraText ? number(extraText) : 0;
+  const newPayment = paymentText ? number(paymentText) : null;
   const { principal, rate, months, escrow } = loanInputs();
   const baseline = calculateSchedule(principal, rate, months);
   const currentRow = currentSchedule?.rows.find(row => row.m === currentMonth);
-
-  // Determine the monthly payment in effect at the selected month.
-  let currentPayment = baseline.payment + escrow;
-
-  for (const row of currentSchedule?.rows || []) {
-    if (row.m >= currentMonth) break;
-
-    if (row.change?.newPayment != null) {
-      currentPayment = row.change.newPayment;
-    }
-  }
-
-  // Interpret +100 as an increase of $100.
-  let newPayment = paymentText ? number(paymentText) : null;
-
-  if (paymentText.startsWith('+')) {
-    const increaseText = paymentText.slice(1).trim();
-    const increase = number(increaseText);
-
-    newPayment = increaseText && Number.isFinite(increase) && increase > 0
-      ? currentPayment + increase
-      : NaN;
-  }
-  
-  // Preserve the original full-precision payment if the user
-  // has not edited the New monthly payment field.
-  const savedPayment = adjustments.get(currentMonth)?.newPayment;
-
-  if (!newPaymentEdited && savedPayment != null) {
-    newPayment = savedPayment;
-  }
-  
   let error = '';
   if (!Number.isFinite(extra) || extra < 0) error = 'Extra principal payment must be zero or greater.';
   else if (newPayment != null && (!Number.isFinite(newPayment) || newPayment <= escrow)) error = 'New monthly payment must exceed the monthly escrow.';
@@ -422,14 +379,14 @@ $('deleteAdjustment').addEventListener('click', () => {
 });
 $('editor').addEventListener('click', event => { if (event.target === $('editor')) closeEditor(); });
 $('editor').addEventListener('close', () => { currentMonth = null; });
-
+/*
 for (const id of ids) {
   const el = $(id);
   const isCurrency = ['price', 'down', 'escrow'].includes(id);
   let previousValue;
 
   el.addEventListener('focus', () => {
-    previousValue = id === 'start' ? el.value : number(el.value);
+    previousValue = id === 'startDate' ? el.value : number(el.value);
 
     if (isCurrency) {
       if (id === 'down' && el.value.includes('%')) return;
@@ -441,26 +398,84 @@ for (const id of ids) {
   el.addEventListener('blur', () => {
     if (isCurrency) formatCurrencyField(el);
 
-    const currentValue = id === 'start' ? el.value : number(el.value);
+    const currentValue = id === 'startDate' ? el.value : number(el.value);
 
     if (Object.is(currentValue, previousValue)) return;
 
-    if (id !== 'start') adjustments.clear();
+    if (id !== 'startDate') adjustments.clear();
+
+    update();
+    saveData();
+  });
+}
+*/
+// Recalculate whenever a loan input changes.
+for (const id of ids) {
+  $(id).addEventListener('input', () => {
+    if (id !== 'startDate') adjustments.clear();
 
     update();
     saveData();
   });
 }
 
+// Format currency fields when leaving them.
+for (const id of ['price', 'down', 'escrow']) {
+  const el = $(id);
+
+  el.addEventListener('blur', () => {
+    const previousValue = el.value;
+    formatCurrencyField(el);
+
+    if (el.value !== previousValue) {
+      update();
+      saveData();
+    }
+  });
+
+  el.addEventListener('focus', () => {
+    if (id === 'down' && el.value.includes('%')) return;
+
+    el.value = el.value.replace(/[$,]/g, '');
+    el.select();
+  });
+}
+
 /*
 // Reset button
 $('reset').addEventListener('click', () => {
-  Object.entries({ price: '', down: '', rate: '', years: '30', escrow: '', start: '' })
+  Object.entries({ price: '', down: '', rate: '', years: '30', escrow: '', startDate: '' })
     .forEach(([id, value]) => { $(id).value = value; });
   adjustments.clear();
   update();
 });
 */
+
+// Treat Enter like Tab in input fields.
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Enter' || event.target.tagName !== 'INPUT') return;
+
+  event.preventDefault();
+
+  // Save when Enter is pressed inside the What If dialog.
+  if (event.target.closest('#editor')) {
+    $('adjustmentForm').requestSubmit();
+    return;
+  }
+
+  const container = document;
+  const fields = [...container.querySelectorAll('input')].filter(
+    el => !el.disabled && el.tabIndex >= 0 && el.getClientRects().length > 0
+  );
+
+  const index = fields.indexOf(event.target);
+
+  if (index >= 0 && index < fields.length - 1) {
+    fields[index + 1].focus();
+  } else {
+    event.target.blur();
+  }
+});
 
 // Display welcome instructions only on first launch.
 const welcomeOverlay = $('welcomeOverlay');
@@ -487,4 +502,4 @@ function startServiceWorker() {
 }
 
 initializeDatabase();
-startServiceWorker();
+//startServiceWorker();
