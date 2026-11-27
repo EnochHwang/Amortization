@@ -749,12 +749,13 @@ footer {
     content: ":";
   }
 
+  .summary .metric:nth-child(1),
   .summary .metric:nth-child(3),
-  .summary .metric:nth-child(5),
-  .summary .metric:nth-child(7) {
+  .summary .metric:nth-child(5) {
     padding-left: 8px;
   }
 
+  .summary .metric:nth-child(1) span::before,
   .summary .metric:nth-child(3) span::before,
   .summary .metric:nth-child(5) span::before {
     content: "+ ";
@@ -815,12 +816,11 @@ footer {
     content: "+ ";
   }
 
-  .savings .saving-metric:nth-child(5) span::before {
+  .savings .saving-metric:nth-child(6) span::before {
     content: "= ";
   }
 
   .savings .saving-metric.escrow-saving,
-  .savings .saving-metric:nth-child(5) {
     padding-left: 8px;
   }
 
