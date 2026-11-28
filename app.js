@@ -473,4 +473,4 @@ function startServiceWorker() {
 }
 
 initializeDatabase();
-//startServiceWorker();
+startServiceWorker();
