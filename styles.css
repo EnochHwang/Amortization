@@ -779,6 +779,7 @@ footer {
     background: #e2f3e9;
     border: 1px solid #ccead8;
     border-radius: 19px;
+    box-shadow: 0 3px 0 #d4dce5;
   }
 
   .savings .saving-metric,

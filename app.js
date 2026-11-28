@@ -236,7 +236,20 @@ function update() {
   $('interestSaved').textContent = money(baseline.totalInterest - result.totalInterest, 0);
   $('paymentSaved').textContent = money(baseline.totalPaid - result.totalPaid, 0);
   $('timeSaved').textContent = durationLabel(baseline.rows.length - result.rows.length);
-
+  // Display dashes when there are no What If adjustments.
+  if (adjustments.size === 0) {
+    [
+      'summaryLoan',
+      'interest',
+      'currentEscrow',
+      'payments',
+      'payoff',
+      'interestSaved',
+      'escrowSaved',
+      'paymentSaved',
+      'timeSaved'
+    ].forEach(id => $(id).textContent = '—');
+  }
 
   const fragment = document.createDocumentFragment();
   for (const row of result.rows) {
