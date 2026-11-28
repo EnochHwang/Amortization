@@ -317,7 +317,7 @@ const values = [
   }
   $('rows').replaceChildren(fragment);
   $('scheduleHint').innerHTML =
-  `${result.rows.length} monthly payments of at least ${money(baseline.payment + escrow)} each<br>` +
+  `${result.rows.length} monthly payments of at least ${money(baseline.payment + escrow)} each.<br>` +
   `Select one or more months to make a What If adjustment to see your savings.`;
 }
 
