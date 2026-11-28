@@ -83,7 +83,7 @@
       </label>
       <input id="escrow" inputmode="decimal" placeholder="$0" value=""/>
       <label>
-       Total monthly payment
+       Total monthly minimum payment
       </label>
       <output class="emphasis" id="total">—</output>
       <label for="startDate">
@@ -91,9 +91,6 @@
       </label>
       <input id="startDate" type="month"/>
      </div>
-     <p class="note">
-      Escrow is included in actual payments and cumulative Total Paid, but does not reduce principal or interest.
-     </p>
     </div>
    </section>
 
@@ -115,7 +112,7 @@
     <div class="metric escrow-metric" hidden><span>Original total escrow</span><strong id="originalEscrow">—</strong></div>
     <span aria-hidden="true" class="math-sign">=</span>
     <div class="metric">
-     <span>Original total loan payment</span>
+     <span>Original total payment</span>
      <strong id="originalPayments">—</strong>
     </div>
     <div class="metric payoff-metric">
@@ -137,7 +134,7 @@
     <div class="metric escrow-metric" hidden><span>Revised total escrow</span><strong id="currentEscrow">—</strong></div>
     <span aria-hidden="true" class="math-sign">=</span>
     <div class="metric">
-     <span>Revised total loan payment</span>
+     <span>Revised total payment</span>
      <strong id="payments">—</strong>
     </div>
     <div class="metric payoff-metric">
@@ -148,12 +145,12 @@
   <section aria-label="Savings" class="savings" id="savings">
     <div class="savings-label">Savings</div>
     <div class="saving-metric">
-      <span>Interest reduction</span>
+      <span>Total interest reduction</span>
       <strong id="interestSaved">—</strong>
     </div>
     <span aria-hidden="true" class="math-sign escrow-sign" hidden>+</span>
     <div class="saving-metric escrow-saving" hidden>
-      <span>Escrow reduction</span>
+      <span>Total escrow reduction</span>
       <strong id="escrowSaved">—</strong>
     </div>
     <span aria-hidden="true" class="math-sign">=</span>
@@ -162,7 +159,7 @@
       <strong id="paymentSaved">—</strong>
     </div>
     <div class="saving-metric">
-      <span>Total time reduction</span>
+      <span>Total payoff time reduction</span>
       <strong id="timeSaved">—</strong>
     </div>
   </section>

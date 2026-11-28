@@ -316,7 +316,9 @@ const values = [
     }
   }
   $('rows').replaceChildren(fragment);
-  $('scheduleHint').textContent = `${result.rows.length} monthly payments · Select a month to make a What If adjustment`;
+  $('scheduleHint').innerHTML =
+  `${result.rows.length} monthly payments of at least ${money(baseline.payment + escrow)} each<br>` +
+  `Select one or more months to make a What If adjustment to see your savings.`;
 }
 
 function openEditor(month) {

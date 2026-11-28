@@ -305,7 +305,7 @@ tbody tr:hover {
   border-radius: 13px;
   padding: 16px 20px;
 }
-.saving-metric span { font-size: 13px; color: #416d55; }
+.saving-metric span { font-size: 12px; color: #416d55; }
 .saving-metric strong { font-size: 22px; color: #207647; font-variant-numeric: tabular-nums; }
 #rows tr { cursor: pointer; }
 #rows tr:focus-visible { outline: 2px solid #1769aa; outline-offset: -2px; }
