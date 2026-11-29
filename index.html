@@ -98,28 +98,92 @@
        <div class="error" hidden="" id="error" role="alert">
    </section>
    
-   <section aria-label="Original loan summary" class="summary">
-    <div class="metric">
-     <span>Loan amount</span>
-     <strong id="originalLoan">—</strong>
-    </div>
-    <span aria-hidden="true" class="math-sign">+</span>
-    <div class="metric">
-     <span>Original total interest</span>
-     <strong id="originalInterest">—</strong>
-    </div>
-    <span aria-hidden="true" class="math-sign escrow-sign" hidden>+</span>
-    <div class="metric escrow-metric" hidden><span>Original total escrow</span><strong id="originalEscrow">—</strong></div>
-    <span aria-hidden="true" class="math-sign">=</span>
-    <div class="metric">
-     <span>Original total payment</span>
-     <strong id="originalPayments">—</strong>
-    </div>
-    <div class="metric payoff-metric">
-     <span>Original payoff time</span>
-     <strong id="originalPayoff">—</strong>
-    </div>
-   </section>
+  <div class="comparison">
+
+    <section aria-label="Original loan summary" class="summary">
+      <div class="comparison-title">Original</div>
+
+      <div class="metric component">
+        <span>Loan amount</span>
+        <strong id="originalLoan">—</strong>
+      </div>
+
+      <div class="metric component">
+        <span>Original total interest</span>
+        <strong id="originalInterest">—</strong>
+      </div>
+
+      <div class="metric component escrow-metric" hidden>
+        <span>Original total escrow</span>
+        <strong id="originalEscrow">—</strong>
+      </div>
+
+      <div class="metric">
+        <span>Original total payment</span>
+        <strong id="originalPayments">—</strong>
+      </div>
+
+      <div class="metric">
+        <span>Original payoff time</span>
+        <strong id="originalPayoff">—</strong>
+      </div>
+    </section>
+
+    <section aria-label="Adjusted loan summary" class="summary adjusted-summary">
+      <div class="comparison-title">Revised</div>
+
+      <div class="metric component">
+        <span>Loan amount</span>
+        <strong id="summaryLoan">—</strong>
+      </div>
+
+      <div class="metric component">
+        <span>Revised total interest</span>
+        <strong id="interest">—</strong>
+      </div>
+
+      <div class="metric component escrow-metric" hidden>
+        <span>Revised total escrow</span>
+        <strong id="currentEscrow">—</strong>
+      </div>
+
+      <div class="metric">
+        <span>Revised total payment</span>
+        <strong id="payments">—</strong>
+      </div>
+
+      <div class="metric">
+        <span>Revised payoff time</span>
+        <strong id="payoff">—</strong>
+      </div>
+    </section>
+
+    <section aria-label="Savings" class="savings" id="savings">
+      <div class="comparison-title">Savings</div>
+
+      <div class="metric component">
+        <span>Total interest reduction</span>
+        <strong id="interestSaved">—</strong>
+      </div>
+
+      <div class="metric component escrow-saving" hidden>
+        <span>Total escrow reduction</span>
+        <strong id="escrowSaved">—</strong>
+      </div>
+
+      <div class="metric">
+        <span>Total payment reduction</span>
+        <strong id="paymentSaved">—</strong>
+      </div>
+
+      <div class="metric">
+        <span>Total payoff time reduction</span>
+        <strong id="timeSaved">—</strong>
+      </div>
+    </section>
+
+  </div>
+
    <section aria-label="Adjusted loan summary" class="summary adjusted-summary">
     <div class="metric">
      <span>Loan amount</span>
