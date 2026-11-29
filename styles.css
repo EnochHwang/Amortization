@@ -97,6 +97,7 @@ body {
   border:1px solid #cbd7e5;
   border-radius:9px;
   padding:10px 12px;
+  font: inherit;
   font-size:16px;
   text-align:right;
   background:#fff;
@@ -111,9 +112,8 @@ body {
 
 .fields output {
   text-align:right;
-  font-size:17px;
-  font-weight:650;
-  font-variant-numeric:tabular-nums;
+  font-size:16px;
+  font-weight:400;
 }
 
 .fields output.emphasis {
@@ -356,7 +356,6 @@ tbody tr:hover {
 .panel h2 { margin-bottom: 8px; font-size: 18px; }
 .fields { gap: 6px 14px; }
 .fields input { padding: 5px 10px; }
-.fields output { font-size: 16px; }
 .fields output.emphasis { font-size: 16px; }
 .foot { margin-top: 7px; }
 .note { margin-top: 7px; line-height: 1.25; }
@@ -600,7 +599,6 @@ footer {
   }
   .fields label { font-size: 13px; }
   .fields input { padding: 7px 9px; }
-  .fields output { font-size: 15px; }
   table { font-size: 12px; }
   td, th { padding: 10px 12px; }
   th:first-child, td:first-child { padding-left: 15px; }
