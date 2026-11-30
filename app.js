@@ -198,7 +198,7 @@ function payoffLabel(months, start) {
 }
 
 function durationLabel(months) {
-  return `${Math.floor(months / 12)} yr ${months % 12} mo`;
+  return `${Math.floor(months / 12)} years ${months % 12} months`;
 }
 
 function update() {
@@ -232,10 +232,14 @@ function update() {
   $('total').textContent = money(baseline.payment + escrow);
   $('interest').textContent = money(result.totalInterest, 0);
   $('payments').textContent = money(result.totalPaid, 0);
-  $('payoff').textContent = payoffLabel(result.rows.length, $('startDate').value);
+  $('payoff').innerHTML =
+    payoffLabel(result.rows.length, $('startDate').value) +
+    `<br>(${result.rows.length} months)`;
   $('interestSaved').textContent = money(baseline.totalInterest - result.totalInterest, 0);
   $('paymentSaved').textContent = money(baseline.totalPaid - result.totalPaid, 0);
-  $('timeSaved').textContent = durationLabel(baseline.rows.length - result.rows.length);
+  $('timeSaved').innerHTML =
+    durationLabel(baseline.rows.length - result.rows.length) +
+    `<br>(${baseline.rows.length - result.rows.length} months)`;
   // Display dashes when there are no What If adjustments.
   if (adjustments.size === 0) {
     [
