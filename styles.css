@@ -89,6 +89,7 @@ body {
 .fields label {
   font-size:14px;
   color:#4a5b70;
+  pointer-events:none;
 }
 
 .fields input {
