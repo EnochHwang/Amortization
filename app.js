@@ -1,6 +1,5 @@
-'use strict';
-
 const $ = id => document.getElementById(id);
+
 const money = (n, decimals = 2) => new Intl.NumberFormat('en-US', {
   style: 'currency', currency: 'USD', minimumFractionDigits: decimals, maximumFractionDigits: decimals
 }).format(n);
@@ -479,16 +478,72 @@ $('welcomeDismiss').addEventListener('click', () => {
   localStorage.setItem('amortizationWelcomeScreen', '1');
 });
 
-// Register service worker for offline operation.
-function startServiceWorker() {
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./service-worker.js')
-        .catch(error => {
-          console.error('Service worker registration failed:', error);
-        });
+/* Get and Display Application Version */
+
+function getAppVersion() {
+    navigator.serviceWorker.controller?.postMessage({
+        type: "GET_VERSION"
     });
-  }
+}
+
+/* Display Received Application Version */
+
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.addEventListener("message", event => {
+        if (event.data?.type === "APP_VERSION") {
+            $("appVersion").textContent = event.data.version;
+        }
+    });
+}
+
+/* Service Worker */
+
+async function startServiceWorker() {
+    if (!("serviceWorker" in navigator)) return;
+
+    let hadController = !!navigator.serviceWorker.controller;
+    let reloading = false;
+
+    navigator.serviceWorker.addEventListener(
+        "controllerchange", () => {
+
+            if (hadController && !reloading) {
+                reloading = true;
+                window.location.reload();
+                return;
+            }
+
+            hadController = true;
+            getAppVersion();
+        }
+    );
+
+    try {
+        const registration =
+            await navigator.serviceWorker.register(
+                "./service-worker.js",
+                { updateViaCache: "none" }
+            );
+
+        await navigator.serviceWorker.ready;
+
+        getAppVersion();
+
+        // Check for updates at startup
+
+        registration.update().catch(console.error);
+
+        // Check again when returning to the app
+
+        document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === "visible") {
+                registration.update().catch(console.error);
+            }
+        });
+
+    } catch (error) {
+        console.error("Service worker error:", error);
+    }
 }
 
 initializeDatabase();

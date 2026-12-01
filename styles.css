@@ -51,10 +51,23 @@ body {
   font-size:14px;
 }
 
-.version {
-  margin-left:auto;
-  color:#718198;
-  font-size:12px;
+.app-logo {
+  position: relative;
+  flex-shrink: 0;
+}
+
+#appVersion {
+  position: absolute;
+  left: 100%;
+  bottom: 0;
+  margin-left: 2px;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 500;
+  text-align: left;
+  color: #70758a;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .panels {
