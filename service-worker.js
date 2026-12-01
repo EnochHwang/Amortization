@@ -85,3 +85,18 @@ self.addEventListener("fetch", (event) => {
     })()
   );
 });
+
+/* Report Application Version */
+
+self.addEventListener("message", (event) => {
+    if (event.data?.type === "GET_VERSION") {
+
+        const version =
+            CACHE_NAME.match(/v\d+(?:\.\d+)*/)?.[0] || CACHE_NAME;
+
+        event.source?.postMessage({
+            type: "APP_VERSION",
+            version: version
+        });
+    }
+});
