@@ -16,27 +16,27 @@ body {
 .shell {
   max-width:1250px;
   margin:auto;
-  padding:24px 22px 36px;
+  padding:16px 22px 36px;
 }
 
 .top {
   display:flex;
   align-items:center;
-  gap:15px;
-  margin-bottom:25px;
+  gap:28px;
+  margin-bottom:14px;
 }
 
 .top img {
-  display: block;
-  height:64px;
-  width:64px;
-  border-radius:15px;
+  display:block;
+  height:52px;
+  width:52px;
+  border-radius:12px;
   object-fit:cover;
   box-shadow:0 2px 10px #102a4a20;
 }
 
 .top h1 {
-  font-size:26px;
+  font-size:23px;
   letter-spacing:-.6px;
   margin:0;
 }
@@ -47,7 +47,7 @@ body {
 }
 
 .top p {
-  margin:5px 0 0;
+  margin:2px 0 0;
   color:#63758b;
   font-size:14px;
 }
@@ -74,7 +74,7 @@ body {
 .panels {
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:20px;
+  gap:14px;
 }
 
 .panel,.schedule {
@@ -88,16 +88,16 @@ body {
   padding: 6px 18px 10px;
 }
 
-.panel h2,.section-head h2 {
-  font-size:19px;
-  margin:0 0 22px;
+.panel h2 {
+  font-size:18px;
+  margin:0 0 8px;
 }
 
 .fields {
   display:grid;
   grid-template-columns:minmax(0,1fr) minmax(130px,185px);
   align-items:center;
-  gap:14px 16px;
+  gap:6px 14px;
 }
 
 .fields label {
@@ -111,8 +111,8 @@ body {
   min-width:0;
   border:1px solid #cbd7e5;
   border-radius:9px;
-  padding:10px 12px;
-  font: inherit;
+  padding:5px 10px;
+  font:inherit;
   font-size:16px;
   text-align:right;
   background:#fff;
@@ -133,7 +133,7 @@ body {
 
 .fields output.emphasis {
   color:#a65b16;
-  font-size:20px;
+  font-size:16px;
 }
 
 .foot {
@@ -141,7 +141,7 @@ body {
   justify-content:space-between;
   align-items:center;
   gap:12px;
-  margin-top:20px;
+  margin-top:7px;
 }
 
 .foot small,.note {
@@ -150,8 +150,8 @@ body {
 }
 
 .note {
-  margin:22px 0 0;
-  line-height:1.5;
+  margin:7px 0 0;
+  line-height:1.25;
 }
 
 button {
@@ -254,6 +254,7 @@ button:hover {
 }
 
 .section-head h2 {
+  font-size:19px;
   margin:0 0 5px;
 }
 
@@ -360,20 +361,6 @@ tbody tr:hover {
 .editor-actions .danger { color: #ad3030; background: #fff1f1; border-color: #f0caca; margin-right: auto; }
 .editor-actions .primary { color: #fff; background: #1769aa; border-color: #1769aa; }
 
-
-/* Compact loan header and aligned comparison rows */
-.shell { padding-top: 16px; }
-.top { margin-bottom: 14px; gap: 12px; }
-.top img { width: 52px; height: 52px; border-radius: 12px; }
-.top h1 { font-size: 23px; }
-.top p { margin-top: 2px; }
-.panels { gap: 14px; }
-.panel h2 { margin-bottom: 8px; font-size: 18px; }
-.fields { gap: 6px 14px; }
-.fields input { padding: 5px 10px; }
-.fields output.emphasis { font-size: 16px; }
-.foot { margin-top: 7px; }
-.note { margin-top: 7px; line-height: 1.25; }
 
 /* Fixed upper controls; only amortization payment rows scroll. */
 html, body {
@@ -601,7 +588,6 @@ footer {
     height: auto;
     max-height: none;
   }
-  .top img { height: 52px; width: 52px; }
   .top p { font-size: 12px; }
   .panels { grid-template-columns: 1fr; gap: 12px; }
   .panel { padding: 14px 15px; }
