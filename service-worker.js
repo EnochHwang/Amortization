@@ -1,4 +1,4 @@
-const CACHE_NAME = "Amortization-v1.5";
+const CACHE_NAME = "Amortization-v1.6";
 
 const CACHE_FILES = [
   "./",
