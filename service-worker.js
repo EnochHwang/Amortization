@@ -6,7 +6,8 @@ const CACHE_FILES = [
   "./styles.css",
   "./app.js",
   "./manifest.json",
-  "./icons/icon512.jpg"
+  "./icons/favicon.ico",
+  "./icons/icon-512.jpg"
 ];
 
 self.addEventListener("install", (event) => {
