@@ -9,21 +9,32 @@
   box-sizing:border-box;
 }
 
+html, body {
+  height:100%;
+}
+
 body {
   margin:0;
+  overflow:hidden;
 }
 
 .shell {
   max-width:1250px;
   margin:auto;
-  padding:16px 22px 36px;
+  padding:16px 22px 12px;
+  height:100dvh;
+  max-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  min-height:0;
 }
 
 .top {
   display:flex;
   align-items:center;
-  gap:28px;
+  gap:34px;
   margin-bottom:14px;
+  flex-shrink:0;
 }
 
 .top img {
@@ -75,6 +86,7 @@ body {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:14px;
+  flex-shrink:0;
 }
 
 .panel,.schedule {
@@ -133,7 +145,6 @@ body {
 
 .fields output.emphasis {
   color:#a65b16;
-  font-size:16px;
 }
 
 .foot {
@@ -243,6 +254,10 @@ button:hover {
 
 .schedule {
   overflow:hidden;
+  flex:1 1 0;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
 }
 
 .section-head {
@@ -273,39 +288,97 @@ button:hover {
   white-space:nowrap;
 }
 
+.schedule > .section-head,
+.schedule > .error:not([hidden]) {
+  flex-shrink: 0;
+}
+
 .table-wrap {
-  overflow-x:auto;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
 }
 
-table {
-  width:100%;
-  border-collapse:collapse;
-  white-space:nowrap;
-  font-size:13px;
-  font-variant-numeric:tabular-nums;
+#loan { padding-right: 10px; }
+[hidden] { display: none !important; }
+
+/* Payment information: align outputs with the right edge of escrow input text. */
+#pi, #total { padding-right: 12px; }
+
+/* Payment table: explicit tracks avoid HTML table auto-sizing entirely. */
+
+.table-wrap table {
+  display: block;
+  width: 100%;
+  min-width: 850px;
+  max-width: none;
+  border-collapse: separate;
+  border-spacing: 0;
+  white-space: nowrap;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.table-wrap table.with-escrow {
+  min-width: 980px;
+}
+.table-wrap tr {
+  display: grid;
+  grid-template-columns:
+    70px
+    minmax(0, calc((100% - 70px) / 7 - 15px))
+    minmax(0, calc((100% - 70px) / 7 - 15px))
+    repeat(5, minmax(0, 1fr));
+  width: 100%;
+}
+.table-wrap table.with-escrow tr {
+  grid-template-columns:
+    70px
+    minmax(0, calc((100% - 70px) / 8 - 15px))
+    minmax(0, calc((100% - 70px) / 8 - 15px))
+    repeat(6, minmax(0, 1fr));
+  width: 100%;
 }
 
-thead {
-  background:#eaf0f6;
-  color:#52687c;
+.table-wrap thead, .table-wrap tbody { display: block; width: 100%; }
+.table-wrap thead {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #eaf0f6;
+  color: #52687c;
 }
 
-th {
-  padding:13px 15px;
-  text-align:right;
-  font-weight:650;
+.table-wrap th,
+.table-wrap td {
+  display: block;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  padding: 6px 7px;
+  text-align: right;
+  overflow: visible;
 }
-
-th:first-child,td:first-child {
-  text-align:left;
-  padding-left:24px;
+.table-wrap th {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  font-weight: 650;
+  background: #eaf0f6;
+  box-shadow: 0 1px 0 #d5e0eb;
 }
-
-td {
-  padding:11px 15px;
-  text-align:right;
-  border-top:1px solid #e9eef4;
+.table-wrap td { border-top: 1px solid #e9eef4; }
+.table-wrap th:first-child, .table-wrap td:first-child { 
+  text-align: right;
+  padding-left: 0px;
+  padding-right: 7px;
 }
+.table-wrap th:last-child, .table-wrap td:last-child {
+  padding-right: 12px;
+}
+.table-wrap td[colspan] { width: auto; max-width: none; grid-column: span 7; }
+.table-wrap table.with-escrow td[colspan="8"] { grid-column: span 8; }
+.table-wrap td[colspan="8"]:only-child,
+.table-wrap table.with-escrow td[colspan="9"]:only-child { grid-column: 1 / -1; }
 
 tbody tr:nth-child(even) {
   background:#f8fafc;
@@ -361,122 +434,6 @@ tbody tr:hover {
 .editor-actions .danger { color: #ad3030; background: #fff1f1; border-color: #f0caca; margin-right: auto; }
 .editor-actions .primary { color: #fff; background: #1769aa; border-color: #1769aa; }
 
-
-/* Fixed upper controls; only amortization payment rows scroll. */
-html, body {
-  height: 100%;
-}
-
-body {
-  overflow: hidden;
-}
-
-.shell {
-  height: 100dvh;
-  max-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  padding-bottom: 12px;
-}
-
-.shell > .top,
-.shell > .panels {
-  flex-shrink: 0;
-}
-
-.schedule {
-  flex: 1 1 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.schedule > .section-head,
-.schedule > .error:not([hidden]) {
-  flex-shrink: 0;
-}
-
-.table-wrap {
-  flex: 1 1 0;
-  min-height: 0;
-  overflow: auto;
-  overscroll-behavior: contain;
-}
-
-.table-wrap thead th {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  background: #eaf0f6;
-  box-shadow: 0 1px 0 #d5e0eb;
-}
-
-#loan { padding-right: 10px; }
-[hidden] { display: none !important; }
-
-/* Payment information: align outputs with the right edge of escrow input text. */
-#pi, #total { padding-right: 12px; }
-
-/* Payment table: explicit tracks avoid HTML table auto-sizing entirely. */
-
-.table-wrap table {
-  display: block;
-  width: 100%;
-  min-width: 850px;
-  max-width: none;
-  border-collapse: separate;
-  border-spacing: 0;
-}
-.table-wrap table.with-escrow {
-  min-width: 980px;
-}
-.table-wrap tr {
-  display: grid;
-  grid-template-columns:
-    70px
-    minmax(0, calc((100% - 70px) / 7 - 15px))
-    minmax(0, calc((100% - 70px) / 7 - 15px))
-    repeat(5, minmax(0, 1fr));
-  width: 100%;
-}
-.table-wrap table.with-escrow tr {
-  grid-template-columns:
-    70px
-    minmax(0, calc((100% - 70px) / 8 - 15px))
-    minmax(0, calc((100% - 70px) / 8 - 15px))
-    repeat(6, minmax(0, 1fr));
-  width: 100%;
-}
-
-.table-wrap thead, .table-wrap tbody { display: block; width: 100%; }
-.table-wrap thead { position: sticky; top: 0; z-index: 3; }
-
-.table-wrap th,
-.table-wrap td {
-  display: block;
-  box-sizing: border-box;
-  width: auto;
-  min-width: 0;
-  max-width: none;
-  padding: 6px 7px;
-  white-space: nowrap;
-  overflow: visible;
-}
-.table-wrap th { padding-top: 10px; padding-bottom: 10px; }
-.table-wrap th:first-child, .table-wrap td:first-child { 
-  text-align: right;
-  padding-left: 0px;
-  padding-right: 7px;
-}
-.table-wrap th:last-child, .table-wrap td:last-child {
-  padding-right: 12px;
-}
-.table-wrap thead th { position: static; }
-.table-wrap td[colspan] { width: auto; max-width: none; grid-column: span 7; }
-.table-wrap table.with-escrow td[colspan="8"] { grid-column: span 8; }
-.table-wrap td[colspan="8"]:only-child,
-.table-wrap table.with-escrow td[colspan="9"]:only-child { grid-column: 1 / -1; }
 
 footer {
   text-align:center;
@@ -583,7 +540,7 @@ footer {
 @media (max-width: 760px) {
   body { overflow: auto; }
   .shell {
-    padding: 12px 12px 12px;
+    padding: 12px;
     min-height: 100dvh;
     height: auto;
     max-height: none;
@@ -600,9 +557,7 @@ footer {
   }
   .fields label { font-size: 13px; }
   .fields input { padding: 7px 9px; }
-  table { font-size: 12px; }
-  td, th { padding: 10px 12px; }
-  th:first-child, td:first-child { padding-left: 15px; }
+  .table-wrap table { font-size: 12px; }
 
   .comparison {
     grid-template-columns: 1fr;
