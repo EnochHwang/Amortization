@@ -1,4 +1,4 @@
-const CACHE_NAME = "Amortization-v1.6";
+const CACHE_NAME = "Amortization-v1.5";
 
 const CACHE_FILES = [
   "./",
@@ -7,7 +7,7 @@ const CACHE_FILES = [
   "./app.js",
   "./manifest.json",
   "./icons/favicon.ico",
-  "./icons/icon-512.jpg"
+  "./icons/icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
