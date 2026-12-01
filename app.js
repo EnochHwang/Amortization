@@ -226,19 +226,18 @@ function update() {
   $('escrowSaved').textContent = money(baseline.totalEscrow - result.totalEscrow, 0);
   $('originalInterest').textContent = money(baseline.totalInterest, 0);
   $('originalPayments').textContent = money(baseline.totalPaid, 0);
-  $('originalPayoff').textContent = payoffLabel(baseline.rows.length, $('startDate').value);
+  $('originalPayoff').innerHTML =
+    payoffLabel(baseline.rows.length, $('startDate').value) + `<br>(${baseline.rows.length} months)`;
   $('pi').textContent = money(baseline.payment);
   $('total').textContent = money(baseline.payment + escrow);
   $('interest').textContent = money(result.totalInterest, 0);
   $('payments').textContent = money(result.totalPaid, 0);
   $('payoff').innerHTML =
-    payoffLabel(result.rows.length, $('startDate').value) +
-    `<br>(${result.rows.length} months)`;
+    payoffLabel(result.rows.length, $('startDate').value) + `<br>(${result.rows.length} months)`;
   $('interestSaved').textContent = money(baseline.totalInterest - result.totalInterest, 0);
   $('paymentSaved').textContent = money(baseline.totalPaid - result.totalPaid, 0);
   $('timeSaved').innerHTML =
-    durationLabel(baseline.rows.length - result.rows.length) +
-    `<br>(${baseline.rows.length - result.rows.length} months)`;
+    durationLabel(baseline.rows.length - result.rows.length) + `<br>(${baseline.rows.length - result.rows.length} months)`;
   // Display dashes when there are no What If adjustments.
   if (adjustments.size === 0) {
     [
