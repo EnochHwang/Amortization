@@ -27,6 +27,7 @@ body {
 }
 
 .top img {
+  display: block;
   height:64px;
   width:64px;
   border-radius:15px;
@@ -51,7 +52,7 @@ body {
   font-size:14px;
 }
 
-.app-logo {
+#appLogo {
   position: relative;
   flex-shrink: 0;
 }
